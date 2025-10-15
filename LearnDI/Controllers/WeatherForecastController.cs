@@ -1,3 +1,4 @@
+using LearnDI.ActionFilter;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LearnDI.Controllers
@@ -40,6 +41,21 @@ namespace LearnDI.Controllers
                 StatisticsId = _statistics.Id,
                 TotalCartsCreated = _statistics.TotalCartsCreated
             });
+        }
+
+        [HttpGet("get-car-list")]
+        [LogActionFilter]
+        public IActionResult GetCarList()
+        {
+            var cars = new List<string>
+            {
+                "Civic",
+                "Accord",
+                "CR-V",
+                "Pilot",
+                "Fit"
+            };
+            return Ok(cars);
         }
     }
 }
